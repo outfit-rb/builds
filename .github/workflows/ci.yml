@@ -1,14 +1,18 @@
 # The pipeline, on every push to trunk: a build of every ruby from the
 # pins, license map, and notices in inputs/ and the outfit-rb/patches
 # submodule at patches/, with outfit-rb/build-tools' code at the commit
-# both calls below pin, and setdef/Cutter's release of the run's commit
+# the calls below pin, and setdef/Cutter's release of the run's commit
 # when every job passed and CHANGELOG.md lists something new
-# (setdef/Cutter's docs/reference/release.md).
+# (setdef/Cutter's docs/reference/release.md). A ruby that can't build
+# or pass ruby/spec fails its job, so Cutter holds the whole release, and
+# the job issues keeps an issue open for that platform, with what failed
+# and a link to the run, until a release goes out.
 #
-# outfit-rb/build-tools' rubies.yml checks out outfit-rb/build-tools at
-# the ref it is given, which is the commit its uses line pins, and
-# pins.yml moves the two together. Every action and workflow is pinned by SHA, and every
-# download by the SHA-256 in inputs/sources.yml.
+# outfit-rb/build-tools' rubies.yml and ruby-issues.yml check out
+# outfit-rb/build-tools at the ref they are given, which is the commit
+# their uses lines pin, and pins.yml moves them together. Every action
+# and workflow is pinned by SHA, and every download by the SHA-256 in
+# inputs/sources.yml.
 
 name: CI
 
@@ -68,3 +72,27 @@ jobs:
       issues: write
     with:
       artifact: release
+
+  # An issue for each platform whose ruby the run couldn't build or
+  # check, with what failed and a link to the run, and the close of each
+  # such issue once a release goes out, which holds every platform's
+  # ruby. It needs the release job, so Cutter doesn't count it among the
+  # jobs that must pass before a release, and it runs whether the
+  # release job published or not, in a run for a ref that Cutter
+  # releases from: the build cop's runs on bisect/ branches build older
+  # commits, whose failures hold no release. When it can't keep the
+  # issues, the run is red, and the build cop treats it as any red run
+  # (outfit-rb/build-tools' docs/contributors/design/rubies.md, "A
+  # release of each ruby that built").
+  issues:
+    needs: [rubies, release]
+    if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@4af9e39cfaed39a167332f282ec19d6fd9d93300 # v0.8.1
+    permissions:
+      contents: read
+      # One issue for each platform whose ruby the run couldn't build
+      # or check.
+      issues: write
+    with:
+      ref: 4af9e39cfaed39a167332f282ec19d6fd9d93300 # v0.8.1
+      released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
