@@ -12,3 +12,7 @@ such as 4.2.0 after 4.1.5, a platform taken out, or a change to the names or
 layout, is a breaking one.
 
 ## [Unreleased]
+
+### Changed
+
+- outfit-rb/build-tools 0.1.1, from c99059d.
