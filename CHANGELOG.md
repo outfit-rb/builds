@@ -29,6 +29,7 @@ layout, is a breaking one.
 - outfit-rb/patches 280ec02, from 57ea2bb.
 - outfit-rb/build-tools 0.8.7, from 0.8.6. The notices and SBOM of each ruby take the address of the releases from outfit-rb/builds, the repository that builds it, and read as they did.
 - outfit-rb/build-tools 0.8.10, from 0.8.7.
+- outfit-rb/patches 6906e34, from 280ec02.
 
 ### Fixed
 
