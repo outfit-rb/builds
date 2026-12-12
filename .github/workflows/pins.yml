@@ -33,13 +33,13 @@ permissions: {}
 
 jobs:
   watch:
-    uses: outfit-rb/build-tools/.github/workflows/pins.yml@8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+    uses: outfit-rb/build-tools/.github/workflows/pins.yml@f9f6008b680170c6455ca62faf6cd63a3d22bdc6 # v0.10.0
     permissions:
       contents: read
       issues: write
       actions: read
     with:
-      ref: 8db03b3ccfbf49f5ae1e6ae96c1d74cdde2d9875 # v0.9.0
+      ref: f9f6008b680170c6455ca62faf6cd63a3d22bdc6 # v0.10.0
       push: ${{ github.event_name != 'workflow_dispatch' || inputs.push }}
       app-id: ${{ vars.RELEASE_APP_ID }}
       app-environment: release
