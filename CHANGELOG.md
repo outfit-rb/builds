@@ -15,4 +15,4 @@ layout, is a breaking one.
 
 ### Changed
 
-- outfit-rb/build-tools 0.3.0, from c99059d.
+- outfit-rb/build-tools 0.4.0, from c99059d.
