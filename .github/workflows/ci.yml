@@ -46,11 +46,11 @@ jobs:
   # Each ruby a release publishes, built on a runner of its platform,
   # and the files a release publishes, in the artifact release.
   rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@3028489a20003f9855180b536c763c8fff14625a # v0.8.0
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@4af9e39cfaed39a167332f282ec19d6fd9d93300 # v0.8.1
     permissions:
       contents: read
     with:
-      ref: 3028489a20003f9855180b536c763c8fff14625a # v0.8.0
+      ref: 4af9e39cfaed39a167332f282ec19d6fd9d93300 # v0.8.1
       pins: inputs
       patches: patches
 
