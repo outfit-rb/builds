@@ -30,6 +30,7 @@ layout, is a breaking one.
 - outfit-rb/build-tools 0.8.7, from 0.8.6. The notices and SBOM of each ruby take the address of the releases from outfit-rb/builds, the repository that builds it, and read as they did.
 - outfit-rb/build-tools 0.8.10, from 0.8.7.
 - outfit-rb/patches 6906e34, from 280ec02.
+- outfit-rb/build-tools 0.9.0, from 0.8.10. Each ruby's OpenSSL takes Outfit's changes to its source, and each ruby's `openssl.rb` the lines that tell OpenSSL where its CA certificates are, from outfit-rb/patches, and trusts the same CA certificates as it did.
 
 ### Fixed
 
