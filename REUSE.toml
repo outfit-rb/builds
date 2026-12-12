@@ -1,0 +1,15 @@
+version = 1
+
+# Outfit's own files, which never reach a ruby: AGPL-3.0-or-later for
+# code (outfit-rb/build-tools' CONTRIBUTING.md, "Copyright and
+# licenses"). Where two annotations match a file, the later one wins.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Outfit's own documentation, which never reaches a ruby: CC-BY-SA-4.0.
+[[annotations]]
+path = ["**/*.md", "**/*.svg"]
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
