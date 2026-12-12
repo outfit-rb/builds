@@ -50,11 +50,11 @@ jobs:
   # Each ruby a release publishes, built on a runner of its platform,
   # and the files a release publishes, in the artifact release.
   rubies:
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@4e02208f3b53e8db9403b61658de6ea1d08427ed # v0.14.2
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@74028622c5ddbfe50297453793a5b163722f1e89 # v0.15.1
     permissions:
       contents: read
     with:
-      ref: 4e02208f3b53e8db9403b61658de6ea1d08427ed # v0.14.2
+      ref: 74028622c5ddbfe50297453793a5b163722f1e89 # v0.15.1
       pins: inputs
       patches: patches
 
@@ -87,12 +87,12 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@4e02208f3b53e8db9403b61658de6ea1d08427ed # v0.14.2
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@74028622c5ddbfe50297453793a5b163722f1e89 # v0.15.1
     permissions:
       contents: read
       # One issue for each platform whose ruby the run couldn't build
       # or check.
       issues: write
     with:
-      ref: 4e02208f3b53e8db9403b61658de6ea1d08427ed # v0.14.2
+      ref: 74028622c5ddbfe50297453793a5b163722f1e89 # v0.15.1
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
