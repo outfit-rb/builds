@@ -1,0 +1,64 @@
+# The pipeline, on every push to trunk: a build of every ruby from the
+# pins, license map, and notices in inputs/ and the outfit-rb/patches
+# submodule at patches/, with outfit-rb/build-tools' code at the commit
+# both calls below pin, and setdef/Cutter's release of the run's commit
+# when every job passed and CHANGELOG.md lists something new
+# (setdef/Cutter's docs/reference/release.md).
+#
+# outfit-rb/build-tools' rubies.yml checks out outfit-rb/build-tools at
+# the ref it is given, which is the commit its uses line pins: move the
+# two together. Every action and workflow is pinned by SHA, and every
+# download by the SHA-256 in inputs/sources.yml.
+
+name: CI
+
+on:
+  push:
+    branches: [trunk, "release/**"]
+    tags: ["v*"]
+  # Cutter starts the run of its record commit this way, since a push
+  # made with a run's token starts no workflow.
+  workflow_dispatch:
+
+# A run in progress is never canceled, since Cutter releases only from a
+# run that finished; a newer push replaces a run still waiting.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  # The version this run would release as, which Cutter's release job
+  # checks the run named. No file of a ruby holds Outfit's version: its
+  # assets are named for the version of Ruby.
+  version:
+    uses: setdef/Cutter/.github/workflows/version.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
+    permissions:
+      contents: read
+
+  # Each ruby a release publishes, built on a runner of its platform,
+  # and the files a release publishes, in the artifact release.
+  rubies:
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@c99059d4599758ca79126a5173825b9d34777576
+    permissions:
+      contents: read
+    with:
+      ref: c99059d4599758ca79126a5173825b9d34777576
+      pins: inputs
+      patches: patches
+
+  # Cutter's release workflow, which needs every other job: it releases
+  # nothing unless each passed. !cancelled() starts it after a job
+  # failed, so that Cutter says why it holds the release, where GitHub
+  # would skip it with no word.
+  release:
+    needs: [version, rubies]
+    if: ${{ !cancelled() }}
+    uses: setdef/Cutter/.github/workflows/release.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+    with:
+      artifact: release
