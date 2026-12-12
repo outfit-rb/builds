@@ -16,6 +16,7 @@ layout, is a breaking one.
 ### Changed
 
 - outfit-rb/patches 8648eb8, from 6906e34.
+- manylinux_2_28 2026.12.11-1, from 2026.12.08-1.
 
 ## [0.1.1] - 2026-12-12
 
