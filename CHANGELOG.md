@@ -28,7 +28,7 @@ layout, is a breaking one.
 - outfit-rb/build-tools 0.8.6, from c99059d. The notices of each ruby hold the address of outfit-rb/builds and the commit that built it.
 - outfit-rb/patches 280ec02, from 57ea2bb.
 - outfit-rb/build-tools 0.8.7, from 0.8.6. The notices and SBOM of each ruby take the address of the releases from outfit-rb/builds, the repository that builds it, and read as they did.
-- outfit-rb/build-tools 0.8.9, from 0.8.7.
+- outfit-rb/build-tools 0.8.10, from 0.8.7.
 
 ### Fixed
 
