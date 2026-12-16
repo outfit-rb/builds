@@ -25,9 +25,9 @@ permissions: {}
 
 jobs:
   watch:
-    uses: outfit-rb/build-tools/.github/workflows/vulnerabilities.yml@691bff1fbf5af413bb7a9f40206dd9017f108668 # v0.19.5
+    uses: outfit-rb/build-tools/.github/workflows/vulnerabilities.yml@29c424e98714d48f9466074b63c62a1fa4b2e5f8 # v0.19.9
     permissions:
       contents: read
       issues: write
     with:
-      ref: 691bff1fbf5af413bb7a9f40206dd9017f108668 # v0.19.5
+      ref: 29c424e98714d48f9466074b63c62a1fa4b2e5f8 # v0.19.9
