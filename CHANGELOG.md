@@ -17,6 +17,7 @@ layout, is a breaking one.
 
 - outfit-rb/patches af68f8d, from 15d4018.
 - outfit-rb/build-tools 0.19.5, from 0.19.1.
+- llvm-mingw 20261215, from 20261202.
 
 ## [0.3.1] - 2026-12-13
 
