@@ -13,6 +13,8 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-16
+
 ### Changed
 
 - outfit-rb/patches d0e0b97, from 80e2f69.
@@ -136,7 +138,8 @@ layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the Ruby source the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where Ruby 4.1.0-preview2's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/outfit-rb/builds/releases/tag/v0.3.5
 [0.3.4]: https://github.com/outfit-rb/builds/releases/tag/v0.3.4
 [0.3.3]: https://github.com/outfit-rb/builds/releases/tag/v0.3.3
 [0.3.2]: https://github.com/outfit-rb/builds/releases/tag/v0.3.2
