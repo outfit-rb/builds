@@ -16,6 +16,7 @@ layout, is a breaking one.
 ### Changed
 
 - outfit-rb/patches 94e0ca1, from 24536d9.
+- MSYS2's packages 2026-12-21, from 2026-12-17.
 
 ## [0.3.8] - 2026-12-20
 
