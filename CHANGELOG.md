@@ -13,13 +13,15 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
 ### Added
 
 - The opt-in rubies for aarch64 Linux (glibc and musl), iOS, and Android hold GMP 6.3.0, which their Ruby calls for arithmetic on large Integers, and `Integer::GMP_VERSION` is `"GMP 6.3.0"`. GMP is `LGPL-3.0-or-later OR GPL-2.0-or-later`, so each of these rubies holds it as a shared library that you can replace, with its source and how to replace it in `notices/sources/gmp/`, which the release's `sources.tar.gz` for the ruby holds too. On Android, `OutfittedRuby.aar` holds `libgmp.so` for each ABI beside `libruby.so`. On iOS, each slice holds `lib/libgmp.dylib`, and its `outfit.links` lists it, after Ruby's library, as the framework `OutfittedRubyGMP`. An app that embeds the iOS opt-in ruby without that framework ends as it starts.
 
 ### Changed
 
-- outfit-rb/build-tools 0.22.13, from 0.21.0.
+- outfit-rb/build-tools 0.22.12, from 0.21.0.
 
 ### Removed
 
@@ -188,7 +190,8 @@ layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the Ruby source the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where Ruby 4.1.0-preview2's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.3.10...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/outfit-rb/builds/releases/tag/v0.4.0
 [0.3.10]: https://github.com/outfit-rb/builds/releases/tag/v0.3.10
 [0.3.9]: https://github.com/outfit-rb/builds/releases/tag/v0.3.9
 [0.3.8]: https://github.com/outfit-rb/builds/releases/tag/v0.3.8
