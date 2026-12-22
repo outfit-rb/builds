@@ -95,7 +95,7 @@ jobs:
           for commit in $runs "refs/tags/$release"; do
             if git diff --quiet --ignore-submodules=none "$commit" HEAD -- . \
               ':(exclude,glob)*.md' ':(exclude,glob)LICENSES/**' ':(exclude)REUSE.toml' \
-              ':(exclude).github/workflows/build-cop.yml' ':(exclude).github/workflows/pins.yml' ':(exclude).github/workflows/vulnerabilities.yml'; then
+              ':(exclude).github/workflows/build-cop.yml' ':(exclude).github/workflows/pins.yml' ':(exclude).github/workflows/ruby-watch.yml' ':(exclude).github/workflows/vulnerabilities.yml'; then
               echo "$commit built and checked these rubies, and passed"
               proven=true
               break

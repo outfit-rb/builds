@@ -1,0 +1,33 @@
+# Starts pins.yml soon after Ruby publishes a release newer than the pin
+# of Ruby, with outfit-rb/build-tools' ruby-watch.yml at the commit
+# ci.yml pins too, so that a new Ruby doesn't wait for the daily run of
+# pins.yml, which GitHub starts hours late.
+#
+# GitHub starts a run at once when another workflow ends, and hours late
+# for a schedule, so this runs when each of the other workflows ends, the
+# build cop's scheduled runs included, and on an hourly schedule of its
+# own for the hours when none does.
+# Every workflow is pinned by SHA.
+
+name: Ruby watch
+
+on:
+  workflow_run:
+    workflows: [CI, Build cop, Pins, Vulnerabilities]
+    types: [completed]
+    branches: [trunk]
+  schedule:
+    # Each hour, at a minute apart from the other schedules here.
+    - cron: "29 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  watch:
+    uses: outfit-rb/build-tools/.github/workflows/ruby-watch.yml@cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13
+    permissions:
+      contents: read
+      actions: write
+    with:
+      ref: cbb68065e6459dfb22d72c5793037452e0057d15 # v0.22.13

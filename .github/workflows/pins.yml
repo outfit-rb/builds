@@ -3,7 +3,8 @@
 # outfit-rb/build-tools' pins.yml at the commit ci.yml pins too: the pin
 # of outfit-rb/build-tools first, in every workflow that calls one of
 # its workflows, and then the pins in inputs/, each in a commit to trunk
-# with its entry in CHANGELOG.md, and starts CI on them.
+# with its entry in CHANGELOG.md, and starts CI on them. ruby-watch.yml
+# starts it too, when Ruby has released past the pin.
 #
 # The move of the pin of outfit-rb/build-tools changes workflows, which
 # GitHub lets no run's own token push, so pins.yml pushes every move with
