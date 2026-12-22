@@ -62,6 +62,15 @@ jobs:
   # nothing unless each passed. !cancelled() starts it after a job
   # failed, so that Cutter says why it holds the release, where GitHub
   # would skip it with no word.
+  #
+  # GitHub refuses the run's token a tag at a commit whose workflow files
+  # differ from trunk's, as after a push moves a pin while this run goes
+  # on, so Cutter tags such a commit with a token of the GitHub App that
+  # pins.yml pushes with. Only a job that declares the environment release
+  # can read the App's key, and GitHub lets such a job run only on the refs
+  # the environment allows, which leave out the build cop's bisect/
+  # branches, so this job declares it only in a run for a ref that Cutter
+  # releases from.
   release:
     needs: [version, rubies]
     if: ${{ !cancelled() }}
@@ -72,6 +81,10 @@ jobs:
       issues: write
     with:
       artifact: release
+      app-id: ${{ vars.RELEASE_APP_ID }}
+      app-environment: ${{ (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) && 'release' || '' }}
+    secrets:
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
   # An issue for each platform whose ruby the run couldn't build or
   # check, with what failed and a link to the run, and the close of each
