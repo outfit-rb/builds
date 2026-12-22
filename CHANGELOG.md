@@ -13,6 +13,14 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- outfit-rb/build-tools 0.22.13, from 0.22.12.
+
+### Fixed
+
+- The iOS ruby has Ruby's `expect` library again, so `require "expect"` gives you `IO#expect`. `require "pty"` still raises `LoadError`, since pty needs `fork`.
+
 ## [0.4.0] - 2026-12-22
 
 ### Added
