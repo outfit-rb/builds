@@ -19,7 +19,7 @@ layout, is a breaking one.
 
 ### Changed
 
-- outfit-rb/build-tools 0.22.9, from 0.21.0.
+- outfit-rb/build-tools 0.22.12, from 0.21.0.
 
 ### Removed
 
