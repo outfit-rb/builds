@@ -13,6 +13,12 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+### Fixed
+
+- The notices and SBOM of each macOS, Linux, and Android ruby give the Rust standard library's full license, `MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)`, with the license texts of its `compiler_builtins`. Before, they gave `MIT OR Apache-2.0` and left those texts out.
+
+## [0.5.1] - 2026-12-23
+
 ### Added
 
 - The x64 and ARM64 Windows rubies have YJIT, off until a program turns it on with `--yjit` or `RubyVM::YJIT.enable`, as on macOS, Linux, and Android. Ruby's maintainers support YJIT on Windows only in builds made with Microsoft's compiler, and these rubies are MinGW builds. With YJIT, Ruby's DLL holds Rust's standard library, under `MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)`, and on ARM64 also LLVM's libunwind, under `Apache-2.0 WITH LLVM-exception`. The x64 DLL is about 1.5 MB larger. ZJIT stays out of the Windows rubies, since its Rust doesn't compile for Windows.
@@ -21,10 +27,6 @@ layout, is a breaking one.
 
 - outfit-rb/build-tools 0.23.2, from 0.23.0.
 - outfit-rb/patches fdc8b7b, from 73e1ebf.
-
-### Fixed
-
-- The notices and SBOM of each macOS, Linux, and Android ruby give the Rust standard library's full license, `MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)`, with the license texts of its `compiler_builtins`. Before, they gave `MIT OR Apache-2.0` and left those texts out.
 
 ## [0.5.0] - 2026-12-23
 
@@ -232,7 +234,8 @@ layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the Ruby source the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where Ruby 4.1.0-preview2's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/outfit-rb/builds/releases/tag/v0.5.1
 [0.5.0]: https://github.com/outfit-rb/builds/releases/tag/v0.5.0
 [0.4.2]: https://github.com/outfit-rb/builds/releases/tag/v0.4.2
 [0.4.1]: https://github.com/outfit-rb/builds/releases/tag/v0.4.1
