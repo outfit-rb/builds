@@ -22,6 +22,10 @@ layout, is a breaking one.
 - outfit-rb/build-tools 0.23.2, from 0.23.0.
 - outfit-rb/patches fdc8b7b, from 73e1ebf.
 
+### Fixed
+
+- The notices and SBOM of each macOS, Linux, and Android ruby give the Rust standard library's full license, `MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0)`, with the license texts of its `compiler_builtins`. Before, they gave `MIT OR Apache-2.0` and left those texts out.
+
 ## [0.5.0] - 2026-12-23
 
 ### Changed
