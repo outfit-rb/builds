@@ -13,6 +13,8 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-23
+
 ### Added
 
 - The ARM64 Windows opt-in ruby holds GMP 6.3.0, which its Ruby calls for arithmetic on large Integers, and `Integer::GMP_VERSION` is `"GMP 6.3.0"`. GMP is `LGPL-3.0-or-later OR GPL-2.0-or-later`, so the ruby holds it as `bin/libgmp-10.dll`, which you can replace, with its source and how to replace it in `notices/sources/gmp/`, which the release's `sources.tar.gz` for the ruby holds too.
@@ -209,7 +211,8 @@ layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the Ruby source the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where Ruby 4.1.0-preview2's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/outfit-rb/builds/releases/tag/v0.4.2
 [0.4.1]: https://github.com/outfit-rb/builds/releases/tag/v0.4.1
 [0.4.0]: https://github.com/outfit-rb/builds/releases/tag/v0.4.0
 [0.3.10]: https://github.com/outfit-rb/builds/releases/tag/v0.3.10
