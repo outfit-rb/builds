@@ -37,7 +37,7 @@ on:
 # rerun of a run's failed jobs, and a run started by workflow_dispatch,
 # each get a group of their own, so that no push replaces them while
 # they wait. A replaced rerun runs none of the jobs it was for, of the
-# three attempts the build cop gives a run, and a replaced started run
+# attempts the build cop gives a run, and a replaced started run
 # never finishes (Cutter's docs/reference/build-cop.md, "A concurrency
 # group for reruns and started runs").
 concurrency:
@@ -51,7 +51,7 @@ jobs:
   # checks the run named. No file of a ruby holds Outfit's version: its
   # assets are named for the version of Ruby.
   version:
-    uses: setdef/Cutter/.github/workflows/version.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
+    uses: setdef/Cutter/.github/workflows/version.yml@ab11889d12074912bafeddcb0cf864a040d59f1c # v0.10.16
     permissions:
       contents: read
 
@@ -136,7 +136,7 @@ jobs:
   release:
     needs: [version, proof, rubies]
     if: ${{ !cancelled() }}
-    uses: setdef/Cutter/.github/workflows/release.yml@2d8c0b21393b2ef0c90fd01941f195eb7bf44e68 # v0.10.5
+    uses: setdef/Cutter/.github/workflows/release.yml@ab11889d12074912bafeddcb0cf864a040d59f1c # v0.10.16
     permissions:
       contents: write
       actions: write
