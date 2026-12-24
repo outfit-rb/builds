@@ -109,11 +109,11 @@ jobs:
   # since Cutter releases nothing from a run with a skipped job.
   rubies:
     needs: [version, proof]
-    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@398bcefce3ff91c823f10e8124564001695e1660 # v0.23.2
+    uses: outfit-rb/build-tools/.github/workflows/rubies.yml@8ac50102939c7143ec019aa011ad0a5444498636 # v0.23.3
     permissions:
       contents: read
     with:
-      ref: 398bcefce3ff91c823f10e8124564001695e1660 # v0.23.2
+      ref: 8ac50102939c7143ec019aa011ad0a5444498636 # v0.23.3
       pins: inputs
       patches: patches
       # Cutter's version job names a version only in a run that would
@@ -162,12 +162,12 @@ jobs:
   issues:
     needs: [rubies, release]
     if: ${{ !cancelled() && (github.ref == 'refs/heads/trunk' || startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/tags/v')) }}
-    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@398bcefce3ff91c823f10e8124564001695e1660 # v0.23.2
+    uses: outfit-rb/build-tools/.github/workflows/ruby-issues.yml@8ac50102939c7143ec019aa011ad0a5444498636 # v0.23.3
     permissions:
       contents: read
       # One issue for each platform whose ruby the run couldn't build
       # or check.
       issues: write
     with:
-      ref: 398bcefce3ff91c823f10e8124564001695e1660 # v0.23.2
+      ref: 8ac50102939c7143ec019aa011ad0a5444498636 # v0.23.3
       released: ${{ needs.release.outputs.published == 'true' && needs.release.outputs.tag || '' }}
