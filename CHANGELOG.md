@@ -16,6 +16,7 @@ layout, is a breaking one.
 ### Changed
 
 - outfit-rb/build-tools 0.23.3, from 0.23.2.
+- outfit-rb/patches e11dae8, from fdc8b7b.
 
 ## [0.5.2] - 2026-12-23
 
