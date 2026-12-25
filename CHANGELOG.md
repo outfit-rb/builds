@@ -18,6 +18,7 @@ layout, is a breaking one.
 - outfit-rb/build-tools 0.23.4, from 0.23.3.
 - outfit-rb/patches 785cee5, from e11dae8.
 - Ruby 4.1.0, from 4.1.0-preview2.
+- manylinux 2026.12.24-1, from 2026.12.19-1.
 
 ## [0.5.3] - 2026-12-24
 
