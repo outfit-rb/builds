@@ -19,7 +19,14 @@ layout, is a breaking one.
 
 ### Changed
 
-- outfit-rb/build-tools 1.0.0, from 0.23.4.
+- outfit-rb/build-tools 2d0fdc2, from 0.23.4.
+- The opt-in rubies of `x86_64_linux` and `arm64_linux` no longer have libxcrypt: `lib/libcrypt.so.2` and `lib/libcrypt.so` are gone. `String#crypt` gives the hash it gave before for a traditional DES, extended DES, MD5, bcrypt, SHA-256, or SHA-512 salt, and raises `Errno::EINVAL` for a salt that starts with `$y$` (yescrypt), `$gy$`, `$7$`, `$sha1$`, `$md5`, `$3$`, `$sm3$`, or `$sm3y$`.
+- `File.lchmod` raises `NotImplementedError` in the default ruby of `arm64_linux`, as in the other glibc Linux rubies.
+
+### Fixed
+
+- `String#crypt` works in the default rubies of `x86_64_linux` and `arm64_linux`, where it raised `NotImplementedError` in 0.5.4, and takes the same salts as in the opt-in rubies. The hash functions are musl's, compiled into Ruby's library in `lib/`, so the rubies don't need the computer's libcrypt. Ruby 4.1 deprecates the method, and Ruby 4.2 removes it.
+- The opt-in rubies of `macos`, `x86_64_linux`, and `arm64_linux` compile a gem's C extension in a folder whose path has a space. In 0.5.4, `gem install` stopped at the first check of the gem's `extconf.rb` there.
 
 ## [0.5.4] - 2026-12-25
 
