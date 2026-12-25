@@ -13,6 +13,10 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- outfit-rb/build-tools 0.23.4, from 0.23.3.
+
 ## [0.5.3] - 2026-12-24
 
 ### Changed
