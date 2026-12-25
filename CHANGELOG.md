@@ -13,6 +13,8 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-25
+
 ### Added
 
 - Version 1.0.0: each release has the newest release of Ruby for each platform, under the names and layout in [Releases](https://github.com/outfit-rb/.github/blob/trunk/docs/reference/releases.md). From this release on, a newer major or minor version of Ruby, such as 4.2.0, a platform taken out, or a change to the names or layout raises the major version. A newer release of the same minor version of Ruby, such as 4.1.1, or a platform added raises the minor version.
@@ -270,7 +272,8 @@ layout, is a breaking one.
 
 - Each ruby's `notices/NOTICES.txt` holds, as `ruby/LEGAL`, the `LEGAL` of the Ruby source the ruby is built from. It held a copy from another Ruby, which had no entry for `win32/vcpkg-ports/mimalloc` and listed `ext/json/ext/vendor/ryu.h` where Ruby 4.1.0-preview2's `LEGAL` lists `ext/json/vendor/fast_float_parser.h`.
 
-[Unreleased]: https://github.com/outfit-rb/builds/compare/v0.5.4...HEAD
+[Unreleased]: https://github.com/outfit-rb/builds/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/outfit-rb/builds/releases/tag/v1.0.0
 [0.5.4]: https://github.com/outfit-rb/builds/releases/tag/v0.5.4
 [0.5.3]: https://github.com/outfit-rb/builds/releases/tag/v0.5.3
 [0.5.2]: https://github.com/outfit-rb/builds/releases/tag/v0.5.2
