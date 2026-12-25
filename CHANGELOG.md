@@ -13,6 +13,10 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+### Added
+
+- Version 1.0.0: each release has the newest release of Ruby for each platform, under the names and layout in [Releases](https://github.com/outfit-rb/.github/blob/trunk/docs/reference/releases.md). From this release on, a newer major or minor version of Ruby, such as 4.2.0, a platform taken out, or a change to the names or layout raises the major version. A newer release of the same minor version of Ruby, such as 4.1.1, or a platform added raises the minor version.
+
 ## [0.5.4] - 2026-12-25
 
 ### Changed
