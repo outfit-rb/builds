@@ -17,6 +17,7 @@ layout, is a breaking one.
 
 - outfit-rb/build-tools 1.6.0, from a62be25.
 - outfit-rb/patches 818b001, from 785cee5.
+- manylinux 2026.12.26-1, from 2026.12.24-1.
 
 ### Fixed
 
