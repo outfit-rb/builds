@@ -17,6 +17,7 @@ layout, is a breaking one.
 
 - outfit-rb/build-tools 1.8.0, from 1.6.0.
 - outfit-rb/patches e7633ad, from 818b001.
+- Rust 1.101.0, from 1.100.1.
 
 ## [1.1.0] - 2026-12-26
 
