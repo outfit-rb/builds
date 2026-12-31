@@ -13,6 +13,10 @@ layout, is a breaking one.
 
 ## [Unreleased]
 
+### Changed
+
+- outfit-rb/patches 4d72938, from 02898be.
+
 ## [1.4.0] - 2026-12-30
 
 ### Changed
